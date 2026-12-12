@@ -1,0 +1,32 @@
+[
+  {
+    "id": "R1",
+    "event": "A",
+    "period": 1,
+    "minutes": 12
+  },
+  {
+    "id": "R2",
+    "event": "B",
+    "period": 1,
+    "minutes": 18
+  },
+  {
+    "id": "R3",
+    "event": "C",
+    "period": 2,
+    "minutes": 10
+  },
+  {
+    "id": "R4",
+    "event": "C",
+    "period": 2,
+    "minutes": 10
+  },
+  {
+    "id": "R5",
+    "event": "D",
+    "period": 2,
+    "minutes": 12
+  }
+]

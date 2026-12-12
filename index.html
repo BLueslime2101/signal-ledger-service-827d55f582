@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Scenario dashboard</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/dashboard.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <small>SCENARIO LAB</small>
+        <h1></h1>
+        <p id="purpose"></p>
+      </header>
+      <div class="layout">
+        <form>
+          <h2>Input records</h2>
+          <p id="rules"></p>
+          <div id="grid"></div>
+          <button type="button" id="add">Add row</button>
+          <details>
+            <summary>JSON editor</summary>
+            <textarea id="input" aria-label="Input records" spellcheck="false"></textarea>
+          </details>
+          <div class="actions">
+            <button type="submit">Analyze and save</button><button type="button" id="reset">Reset sample</button>
+          </div>
+          <p id="error" role="alert"></p>
+        </form>
+        <section>
+          <h2>Results</h2>
+          <div id="report" aria-live="polite"></div>
+          <button id="export" disabled>Download report</button>
+          <h2>Recent runs</h2>
+          <p>Times are in UTC. Select a run to restore its input.</p>
+          <div id="history"></div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

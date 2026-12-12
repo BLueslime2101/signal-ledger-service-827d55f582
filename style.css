@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #eff4f5;
+  color: #173647;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+main {
+  width: min(1120px, 94%);
+  margin: 3rem auto;
+}
+header {
+  padding: 1rem 0 2rem;
+}
+small {
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #10715f;
+}
+h1,
+h2,
+p {
+  margin: 0 0 0.7rem;
+}
+h1 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  letter-spacing: -0.04em;
+}
+h2 {
+  font-size: 1.2rem;
+}
+p,
+label {
+  font-size: 0.9rem;
+  color: #43606b;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.25rem;
+}
+form,
+section {
+  padding: 1.5rem;
+  background: white;
+  border-radius: 1rem;
+  min-width: 0;
+}
+textarea {
+  width: 100%;
+  min-height: 24rem;
+  resize: vertical;
+  padding: 0.8rem;
+  font: 14px/1.5 monospace;
+  color: #103744;
+  background: #f6fafb;
+  border: 1px solid #bdd2da;
+  border-radius: 0.5rem;
+}
+button {
+  font: 600 0.9rem system-ui;
+  color: #11475c;
+  background: #e7f2f5;
+  border: 0;
+  padding: 0.7rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  margin: 0.5rem 0.35rem 0.5rem 0;
+}
+button:hover {
+  outline: 2px solid #268675;
+}
+form button[type="submit"] {
+  color: white;
+  background: #106658;
+}
+button:disabled {
+  opacity: 0.45;
+}
+#error {
+  color: #982c25;
+}
+strong {
+  font-size: 1.8rem;
+  color: #086151;
+}
+#grid {
+  overflow: auto;
+  max-height: 26rem;
+}
+#grid td,
+#grid th {
+  padding: 0.35rem;
+}
+#grid input,
+#grid select {
+  width: 100%;
+  min-width: 6rem;
+  border: 1px solid #c2d4dd;
+  border-radius: 0.3rem;
+  padding: 0.6rem 0.35rem;
+  font: inherit;
+}
+#grid input[type="number"] {
+  min-width: 4.5rem;
+}
+#grid button {
+  margin: 0;
+  padding: 0.35rem 0.55rem;
+}
+details {
+  margin: 0.75rem 0;
+}
+summary {
+  cursor: pointer;
+  color: #106658;
+}
+#report,
+#history {
+  overflow: auto;
+  max-height: 24rem;
+}
+#history button {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+#export {
+  margin-bottom: 2rem;
+}
+table {
+  width: 100%;
+  font-size: 0.88rem;
+  text-align: left;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 0.6rem;
+  border-bottom: 1px solid #dce7ed;
+}
+th {
+  background: #f2f6f7;
+  text-transform: capitalize;
+}
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  main {
+    margin: 1rem auto;
+  }
+}

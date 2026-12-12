@@ -1,0 +1,67 @@
+{
+  "name": "Signal Ledger Service",
+  "purpose": "Reconcile duplicate events and compare service delivery across reporting periods.",
+  "rule": "Each observation needs its own ID. Repeated event keys are reconciled before computing period statistics.",
+  "fields": {
+    "id": "[A-Za-z][A-Za-z0-9_-]{0,39}",
+    "event": "[A-Za-z][A-Za-z0-9_-]{0,39}",
+    "period": 10000,
+    "minutes": 100000
+  },
+  "sample": [
+    {
+      "id": "R1",
+      "event": "A",
+      "period": 1,
+      "minutes": 12
+    },
+    {
+      "id": "R2",
+      "event": "B",
+      "period": 1,
+      "minutes": 18
+    },
+    {
+      "id": "R3",
+      "event": "C",
+      "period": 2,
+      "minutes": 10
+    },
+    {
+      "id": "R4",
+      "event": "C",
+      "period": 2,
+      "minutes": 10
+    },
+    {
+      "id": "R5",
+      "event": "D",
+      "period": 2,
+      "minutes": 12
+    }
+  ],
+  "limit": 15,
+  "baseline": 4,
+  "change": {
+    "event": "B"
+  },
+  "alternative": 2,
+  "features": [
+    "Groups repeated event records and quarantines conflicting observations before aggregation.",
+    "Compares period means, medians and threshold counts in a dashboard with JSON exports."
+  ],
+  "question": "Why quarantine conflicting rows?",
+  "answer": "Choosing the first observation makes results depend on input order. Excluding an ambiguous key keeps the totals reproducible and makes exclusions visible.",
+  "topics": [
+    "analytics",
+    "data-quality",
+    "deduplication"
+  ],
+  "kind": "data",
+  "stack": [
+    "Python",
+    "SQLite",
+    "JavaScript",
+    "Docker"
+  ]
+}

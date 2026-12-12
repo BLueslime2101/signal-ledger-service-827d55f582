@@ -1,0 +1,34 @@
+name: Verify and build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Run service tests
+        run: python3 -B checks.py
+      - name: Check dashboard syntax
+        run: node --check dashboard.js
+      - name: Build container image
+        run: docker build -t scenario-lab .
+      - name: Start container
+        id: container
+        run: docker run -d --name smoke -p 127.0.0.1:8080:8080 scenario-lab
+      - name: Wait for the service to become ready
+        timeout-minutes: 1
+        run: |
+          curl --fail --silent --show-error --retry 15 --retry-all-errors --retry-connrefused --retry-delay 2 --retry-max-time 45 --connect-timeout 1 --max-time 3 --output health.json http://127.0.0.1:8080/health
+          python3 -c 'import json, sys; sys.exit(0 if json.load(open("health.json")) == {"status": "ok"} else "Unexpected health response")'
+      - name: Show container state and recent logs
+        if: failure() && steps.container.outcome != 'skipped'
+        run: |
+          docker inspect --format '{{json .State}}' smoke || true
+          docker logs --timestamps --tail 100 smoke || true
+      - name: Remove smoke test container
+        if: always() && steps.container.outcome != 'skipped'
+        run: docker rm -f smoke
